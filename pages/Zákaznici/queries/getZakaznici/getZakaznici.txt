@@ -1,0 +1,3 @@
+SELECT *
+FROM zakaznik
+ORDER BY zakaznik_id DESC;

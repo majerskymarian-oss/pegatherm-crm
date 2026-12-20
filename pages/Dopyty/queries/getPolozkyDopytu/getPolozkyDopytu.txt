@@ -1,0 +1,5 @@
+SELECT
+    typ_zaujmu_id
+FROM dopyt_polozka
+WHERE dopyt_id = {{tblDopyty.selectedRow?.dopyt_id || 0}}
+ORDER BY dopyt_polozka_id;

@@ -1,0 +1,6 @@
+SELECT
+    stav_id,
+    nazov
+FROM stav_dopytu
+WHERE aktivny = TRUE
+ORDER BY poradie;

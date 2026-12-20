@@ -1,0 +1,6 @@
+SELECT
+    zdroj_id,
+    nazov
+FROM zdroj
+WHERE aktivny = TRUE
+ORDER BY nazov;

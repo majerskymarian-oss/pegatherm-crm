@@ -1,0 +1,11 @@
+SELECT uloz_novy_dopyt(
+    {{selZakaznik.selectedOptionValue}}::INTEGER,
+
+    {{moment(dpDatumDopytu.selectedDate).format("YYYY-MM-DD")}}::DATE,
+
+    {{selZdroj.selectedOptionValue || null}}::INTEGER,
+
+    {{selStav.selectedOptionValue}}::INTEGER,
+
+    {{JSON.stringify(msTypZaujmu.selectedOptionValues)}}::JSONB
+) AS dopyt_id;

@@ -1,0 +1,21 @@
+SELECT
+    zakaznik_id,
+    CONCAT(
+        COALESCE(priezvisko, ''),
+        ' ',
+        COALESCE(meno, ''),
+        CASE
+            WHEN telefon IS NOT NULL
+                 AND telefon <> ''
+            THEN ' | ' || telefon
+            ELSE ''
+        END,
+        CASE
+            WHEN mesto IS NOT NULL
+                 AND mesto <> ''
+            THEN ' | ' || mesto
+            ELSE ''
+        END
+    ) AS nazov
+FROM zakaznik
+ORDER BY priezvisko, meno;

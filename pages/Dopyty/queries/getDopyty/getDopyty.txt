@@ -1,0 +1,57 @@
+SELECT
+    d.dopyt_id,
+    d.zakaznik_id,
+    d.datum_dopytu,
+
+    CONCAT_WS(
+        ' ',
+        z.priezvisko,
+        z.meno
+    ) AS zakaznik,
+
+    z.telefon,
+
+    zd.nazov AS zdroj,
+
+    sd.nazov AS stav,
+
+    d.zdroj_id,
+    d.stav_id,
+
+    COALESCE(
+        (
+            SELECT STRING_AGG(
+                tz.nazov,
+                ', '
+                ORDER BY tz.poradie, tz.nazov
+            )
+            FROM dopyt_polozka dp
+            JOIN typ_zaujmu tz
+                ON tz.typ_zaujmu_id = dp.typ_zaujmu_id
+            WHERE dp.dopyt_id = d.dopyt_id
+        ),
+        ''
+    ) AS predmet_zaujmu,
+(
+    SELECT TO_CHAR(
+        MAX(k.datum),
+        'DD.MM.YYYY HH24:MI'
+    )
+    FROM dopyt_komunikacia k
+    WHERE k.dopyt_id = d.dopyt_id
+) AS posledny_kontakt
+
+
+
+FROM dopyt d
+
+JOIN zakaznik z
+    ON z.zakaznik_id = d.zakaznik_id
+
+LEFT JOIN zdroj zd
+    ON zd.zdroj_id = d.zdroj_id
+
+LEFT JOIN stav_dopytu sd
+    ON sd.stav_id = d.stav_id
+
+ORDER BY d.dopyt_id DESC;

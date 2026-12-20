@@ -1,0 +1,13 @@
+INSERT INTO dopyt_komunikacia
+(
+    dopyt_id,
+    typ,
+    poznamka
+)
+VALUES
+(
+    {{this.params.dopytId}}::INTEGER,
+    {{this.params.typ}}::VARCHAR,
+    {{this.params.poznamka}}::TEXT
+)
+RETURNING komunikacia_id;

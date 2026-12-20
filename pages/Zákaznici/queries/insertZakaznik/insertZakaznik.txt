@@ -1,0 +1,22 @@
+INSERT INTO zakaznik
+(
+    meno,
+    priezvisko,
+    firma,
+    telefon,
+    email,
+    mesto,
+	  ulica
+	 
+)
+VALUES
+(
+    '{{inpMeno.text}}',
+    '{{inpPriezvisko.text}}',
+    '{{inpFirma.text}}',
+    '{{inpTelefon.text}}',
+    '{{inpEmail.text}}',
+    '{{inpMesto.text}}',
+		'{{inpUlica.text}}'
+)
+RETURNING *;

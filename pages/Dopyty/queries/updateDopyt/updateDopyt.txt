@@ -1,0 +1,8 @@
+SELECT uprav_dopyt(
+    {{this.params.dopytId}}::INTEGER,
+    {{this.params.zakaznikId}}::INTEGER,
+    {{this.params.datum}}::DATE,
+    {{this.params.zdrojId}}::INTEGER,
+    {{this.params.stavId}}::INTEGER,
+    {{this.params.typyJson}}::JSONB
+) AS dopyt_id;

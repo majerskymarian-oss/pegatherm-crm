@@ -1,0 +1,8 @@
+SELECT
+    komunikacia_id,
+    TO_CHAR(datum, 'DD.MM.YYYY HH24:MI') AS datum,
+    typ,
+    poznamka
+FROM dopyt_komunikacia
+WHERE dopyt_id = {{this.params.dopytId}}::INTEGER
+ORDER BY komunikacia_id DESC;

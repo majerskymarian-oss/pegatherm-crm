@@ -1,0 +1,6 @@
+SELECT
+    typ_zaujmu_id,
+    nazov
+FROM typ_zaujmu
+WHERE aktivny = TRUE
+ORDER BY poradie, nazov;

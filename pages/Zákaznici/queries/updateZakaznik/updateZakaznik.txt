@@ -1,0 +1,13 @@
+UPDATE zakaznik
+SET
+    meno = '{{inpMeno.text}}',
+    priezvisko = '{{inpPriezvisko.text}}',
+    firma = '{{inpFirma.text}}',
+    telefon = '{{inpTelefon.text}}',
+    email = '{{inpEmail.text}}',
+    mesto = '{{inpMesto.text}}',
+		ulica = '{{inpUlica.text}}'
+WHERE zakaznik_id =
+{{tblZakaznici.selectedRow.zakaznik_id}}
+
+RETURNING *;
