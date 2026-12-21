@@ -54,7 +54,7 @@
   "placeholderText": "Select option(s)",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 64,
+  "rightColumn": 56,
   "serverSideFiltering": false,
   "sourceData": "{{getTypyZaujmu.data}}",
   "topRow": 21,

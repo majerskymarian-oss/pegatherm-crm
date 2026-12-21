@@ -13,6 +13,11 @@
       "key": "borderRadius"
     }
   ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
   "dynamicTriggerPathList": [
     {
       "key": "onClick"
@@ -31,7 +36,7 @@
   "mobileRightColumn": 64,
   "mobileTopRow": 0,
   "needsErrorInfo": false,
-  "onClick": "{{closeModal(modKomunikacia.name);}}",
+  "onClick": "await closeModal(modKomunikacia.name);",
   "parentId": "nh9gsvn3c8",
   "renderMode": "CANVAS",
   "responsiveBehavior": "hug",

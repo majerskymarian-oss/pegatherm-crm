@@ -54,7 +54,7 @@
   "placeholderText": "Select option",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 64,
+  "rightColumn": 56,
   "serverSideFiltering": false,
   "sourceData": "{{getZdroje.data}}",
   "topRow": 28,

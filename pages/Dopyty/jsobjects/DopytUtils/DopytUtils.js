@@ -159,49 +159,49 @@ export default {
 	// ==========================================
 	async otvorDopyt(dopytId) {
 
-    try {
+		try {
 
-        if (!dopytId) {
-            showAlert("Nie je vybraný dopyt", "warning");
-            return;
-        }
+			if (!dopytId) {
+				showAlert("Nie je vybraný dopyt", "warning");
+				return;
+			}
 
-        // Zapamätáme si ID otvoreného dopytu
-        await storeValue("oznacenyDopytId", dopytId);
+			// Zapamätáme si ID otvoreného dopytu
+			await storeValue("oznacenyDopytId", dopytId);
 
-        // Režim editácie
-        await storeValue("novyDopyt", false);
+			// Režim editácie
+			await storeValue("novyDopyt", false);
 
-        // Načítame predmety záujmu
-        await getPolozkyDopytu.run({
-            dopytId: dopytId
-        });
+			// Načítame predmety záujmu
+			await getPolozkyDopytu.run({
+				dopytId: dopytId
+			});
 
-        // NOVÉ: Načítame históriu komunikácie
-        await getKomunikacia.run({
-            dopytId: dopytId
-        });
+			// NOVÉ: Načítame históriu komunikácie
+			await getKomunikacia.run({
+				dopytId: dopytId
+			});
 
-        // Obnovíme hodnoty formulára
-        await resetWidget("selZakaznik");
-        await resetWidget("selZdroj");
-        await resetWidget("selStav");
-        await resetWidget("dpDatumDopytu");
-        await resetWidget("msTypZaujmu");
+			// Obnovíme hodnoty formulára
+			await resetWidget("selZakaznik");
+			await resetWidget("selZdroj");
+			await resetWidget("selStav");
+			await resetWidget("dpDatumDopytu");
+			await resetWidget("msTypZaujmu");
 
-        // Otvoríme podrobnosti dopytu
-        await showModal(modDopyt.name);
+			// Otvoríme podrobnosti dopytu
+			await showModal(modDopyt.name);
 
-    } catch (error) {
+		} catch (error) {
 
-        showAlert(
-            "Chyba pri otvorení dopytu: " + error.message,
-            "error"
-        );
+			showAlert(
+				"Chyba pri otvorení dopytu: " + error.message,
+				"error"
+			);
 
-    }
+		}
 
-},
+	},
 	async ulozitKomunikaciu() {
 
 		try {
@@ -220,10 +220,10 @@ export default {
 				return;
 			}
 
-			if (!selTypKomunikacie.selectedOptionValue) {
-				showAlert("Vyber typ komunikácie", "warning");
-				return;
-			}
+	if (!txtPoznamkaKomunikacie.text?.trim()) {
+    showAlert("Napíš poznámku ku komunikácii", "warning");
+    return;
+}
 
 			// Uloženie komunikácie
 			await insertKomunikacia.run({
@@ -263,7 +263,7 @@ export default {
 
 		}
 	}, // koniec ulozit komunikaciu
-	async otvorDopyt(dopytId) {
+	async otvorKomunikaciu(dopytId) {
 
 		try {
 
@@ -272,31 +272,25 @@ export default {
 				return;
 			}
 
-			// Zapamätáme si otvorený dopyt
-			await storeValue("oznacenyDopytId", dopytId);
+			// Zapamätáme si ID dopytu
+			await storeValue("komunikaciaDopytId", dopytId);
 
-			// Režim editácie
-			await storeValue("novyDopyt", false);
-
-			// Načítame predmety záujmu
-			await getPolozkyDopytu.run({
+			// Načítame komunikáciu
+			await getKomunikacia.run({
 				dopytId: dopytId
 			});
 
-			// Obnovíme hodnoty formulára
-			await resetWidget("selZakaznik");
-			await resetWidget("selZdroj");
-			await resetWidget("selStav");
-			await resetWidget("dpDatumDopytu");
-			await resetWidget("msTypZaujmu");
+			// Vyčistíme vstupné polia
+			await resetWidget("selTypKomunikacie");
+			await resetWidget("txtPoznamkaKomunikacie");
 
-			// Otvoríme modal
-			await showModal(modDopyt.name);
+			// Otvoríme okno
+			await showModal(modKomunikacia.name);
 
 		} catch (error) {
 
 			showAlert(
-				"Chyba pri otvorení dopytu: " + error.message,
+				"Chyba pri otváraní komunikácie: " + error.message,
 				"error"
 			);
 
