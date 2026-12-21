@@ -33,7 +33,6 @@
     }
   },
   "columnOrder": [
-    "zakaznik_id",
     "meno",
     "priezvisko",
     "firma",
@@ -42,17 +41,20 @@
     "ulica",
     "mesto",
     "psc",
-    "poznamka",
-    "created_at",
-    "OP"
+    "op",
+    "poznamka"
   ],
-  "columnUpdatedAt": 1797250560210,
+  "columnUpdatedAt": 1797866699206,
   "columnWidthMap": {
+    "OP": 104,
     "email": 128,
     "firma": 112,
     "meno": 114,
-    "psc": 85,
-    "ulica": 129
+    "op": 128,
+    "poznamka": 227,
+    "psc": 93,
+    "telefon": 129,
+    "ulica": 151
   },
   "compactMode": "DEFAULT",
   "customIsLoading": false,
@@ -110,7 +112,13 @@
       "key": "primaryColumns.created_at.computedValue"
     },
     {
-      "key": "primaryColumns.OP.computedValue"
+      "key": "primaryColumns.priezvisko.buttonColor"
+    },
+    {
+      "key": "primaryColumns.priezvisko.buttonLabel"
+    },
+    {
+      "key": "primaryColumns.op.computedValue"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -120,11 +128,17 @@
     },
     {
       "key": "onRowSelected"
+    },
+    {
+      "key": "primaryColumns.priezvisko.onClick"
     }
   ],
   "dynamicTriggerPathList": [
     {
       "key": "onRowSelected"
+    },
+    {
+      "key": "primaryColumns.priezvisko.onClick"
     }
   ],
   "enableClientSideSearch": true,
@@ -141,7 +155,7 @@
   "isVisibleSearch": true,
   "key": "kzqaku574h",
   "label": "Data",
-  "leftColumn": 0,
+  "leftColumn": 7,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 4,
   "minWidth": 450,
@@ -158,41 +172,6 @@
   "parentRowSpace": 10,
   "primaryColumnId": "zakaznik_id",
   "primaryColumns": {
-    "OP": {
-      "alias": "OP",
-      "allowCellWrapping": false,
-      "allowHeaderWrapping": false,
-      "allowSameOptionsInNewRow": true,
-      "cellBackground": "",
-      "columnType": "text",
-      "computedValue": "{{(() => { const tableData = tblZakaznici.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (currentRow[\"OP\"])) : OP })()}}",
-      "currencyCode": "USD",
-      "decimals": 0,
-      "enableFilter": true,
-      "enableSort": true,
-      "fontStyle": "",
-      "horizontalAlignment": "LEFT",
-      "id": "OP",
-      "index": 11,
-      "isCellEditable": false,
-      "isCellVisible": true,
-      "isDerived": false,
-      "isDisabled": false,
-      "isDiscardVisible": true,
-      "isEditable": false,
-      "isSaveVisible": true,
-      "isVisible": true,
-      "label": "OP",
-      "notation": "standard",
-      "originalId": "OP",
-      "sticky": "",
-      "textColor": "",
-      "textSize": "0.875rem",
-      "thousandSeparator": true,
-      "validation": {},
-      "verticalAlignment": "CENTER",
-      "width": 150
-    },
     "created_at": {
       "alias": "created_at",
       "allowCellWrapping": false,
@@ -368,6 +347,41 @@
       "verticalAlignment": "CENTER",
       "width": 150
     },
+    "op": {
+      "alias": "op",
+      "allowCellWrapping": false,
+      "allowHeaderWrapping": false,
+      "allowSameOptionsInNewRow": true,
+      "cellBackground": "",
+      "columnType": "text",
+      "computedValue": "{{(() => { const tableData = tblZakaznici.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (currentRow[\"op\"])) : op })()}}",
+      "currencyCode": "USD",
+      "decimals": 0,
+      "enableFilter": true,
+      "enableSort": true,
+      "fontStyle": "",
+      "horizontalAlignment": "LEFT",
+      "id": "op",
+      "index": 11,
+      "isCellEditable": false,
+      "isCellVisible": true,
+      "isDerived": false,
+      "isDisabled": false,
+      "isDiscardVisible": true,
+      "isEditable": false,
+      "isSaveVisible": true,
+      "isVisible": true,
+      "label": "op",
+      "notation": "standard",
+      "originalId": "op",
+      "sticky": "",
+      "textColor": "",
+      "textSize": "0.875rem",
+      "thousandSeparator": true,
+      "validation": {},
+      "verticalAlignment": "CENTER",
+      "width": 150
+    },
     "poznamka": {
       "alias": "poznamka",
       "allowCellWrapping": false,
@@ -408,10 +422,16 @@
       "allowCellWrapping": false,
       "allowHeaderWrapping": false,
       "allowSameOptionsInNewRow": true,
+      "borderRadius": "0px",
+      "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
+      "buttonColor": "{{tblZakaznici.processedTableData.map((currentRow, currentIndex) => ( (appsmith.theme.colors.primaryColor)))}}",
+      "buttonLabel": "{{(() => { const tableData = tblZakaznici.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (currentRow.priezvisko || \"Bez priezviska\")) : currentRow.priezvisko || \"Bez priezviska\" })()}}",
+      "buttonVariant": "SECONDARY",
       "cellBackground": "",
-      "columnType": "text",
+      "columnType": "button",
       "computedValue": "{{(() => { const tableData = tblZakaznici.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (currentRow[\"priezvisko\"])) : priezvisko })()}}",
       "currencyCode": "USD",
+      "customAlias": "",
       "decimals": 0,
       "enableFilter": true,
       "enableSort": true,
@@ -429,6 +449,7 @@
       "isVisible": true,
       "label": "priezvisko",
       "notation": "standard",
+      "onClick": "{{JSUlozitKontakt.otvorZakaznika(tblZakaznici.triggeredRow.zakaznik_id)}}",
       "originalId": "priezvisko",
       "sticky": "",
       "textColor": "",
@@ -581,7 +602,7 @@
   },
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 51,
+  "rightColumn": 64,
   "searchKey": "",
   "tableData": "{{getZakaznici.data}}",
   "textSize": "0.875rem",

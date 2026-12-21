@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "INSERT INTO zakaznik\n(\n    meno,\n    priezvisko,\n    firma,\n    telefon,\n    email,\n    mesto,\n\t  ulica\n\t \n)\nVALUES\n(\n    '{{inpMeno.text}}',\n    '{{inpPriezvisko.text}}',\n    '{{inpFirma.text}}',\n    '{{inpTelefon.text}}',\n    '{{inpEmail.text}}',\n    '{{inpMesto.text}}',\n\t\t'{{inpUlica.text}}'\n)\nRETURNING *;",
+      "body": "INSERT INTO public.zakaznik\n(\n\tpriezvisko,\n\tmeno,\n\tulica,\n\tmesto,\n\tpsc,\n\ttelefon,\n\temail,\n\tfirma,\n\top,\n\tpoznamka\n)\nVALUES\n(\n\t{{inpPriezvisko.text}},\n\t{{inpMeno.text}},\n\t{{inpUlica.text}},\n\t{{inpMesto.text}},\n\t{{inpPSC.text}},\n\t{{inpTelefon.text}},\n\t{{inpEmail.text}},\n\t{{inpFirma.text}},\n\t{{inpOP.text}},\n\t{{inpPoznamka.text}}\n)\nRETURNING zakaznik_id;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

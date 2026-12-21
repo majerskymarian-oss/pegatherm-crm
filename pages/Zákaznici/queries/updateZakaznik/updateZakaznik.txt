@@ -1,13 +1,15 @@
-UPDATE zakaznik
+UPDATE public.zakaznik
 SET
-    meno = '{{inpMeno.text}}',
-    priezvisko = '{{inpPriezvisko.text}}',
-    firma = '{{inpFirma.text}}',
-    telefon = '{{inpTelefon.text}}',
-    email = '{{inpEmail.text}}',
-    mesto = '{{inpMesto.text}}',
-		ulica = '{{inpUlica.text}}'
+    priezvisko = {{inpPriezvisko.text}},
+    meno = {{inpMeno.text}},
+    ulica = {{inpUlica.text}},
+    mesto = {{inpMesto.text}},
+    psc = {{inpPSC.text}},
+    telefon = {{inpTelefon.text}},
+    email = {{inpEmail.text}},
+    firma = {{inpFirma.text}},
+    op = {{inpOP.text}},
+		poznamka={{inpPoznamka.text}}
 WHERE zakaznik_id =
-{{tblZakaznici.selectedRow.zakaznik_id}}
-
-RETURNING *;
+    {{appsmith.store.oznacenyZakaznikId}}
+RETURNING zakaznik_id;

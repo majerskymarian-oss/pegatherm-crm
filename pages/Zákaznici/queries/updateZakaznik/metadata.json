@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE zakaznik\nSET\n    meno = '{{inpMeno.text}}',\n    priezvisko = '{{inpPriezvisko.text}}',\n    firma = '{{inpFirma.text}}',\n    telefon = '{{inpTelefon.text}}',\n    email = '{{inpEmail.text}}',\n    mesto = '{{inpMesto.text}}',\n\t\tulica = '{{inpUlica.text}}'\nWHERE zakaznik_id =\n{{tblZakaznici.selectedRow.zakaznik_id}}\n\nRETURNING *;",
+      "body": "UPDATE public.zakaznik\nSET\n    priezvisko = {{inpPriezvisko.text}},\n    meno = {{inpMeno.text}},\n    ulica = {{inpUlica.text}},\n    mesto = {{inpMesto.text}},\n    psc = {{inpPSC.text}},\n    telefon = {{inpTelefon.text}},\n    email = {{inpEmail.text}},\n    firma = {{inpFirma.text}},\n    op = {{inpOP.text}},\n\t\tpoznamka={{inpPoznamka.text}}\nWHERE zakaznik_id =\n    {{appsmith.store.oznacenyZakaznikId}}\nRETURNING zakaznik_id;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

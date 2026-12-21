@@ -1,22 +1,27 @@
-INSERT INTO zakaznik
+INSERT INTO public.zakaznik
 (
-    meno,
-    priezvisko,
-    firma,
-    telefon,
-    email,
-    mesto,
-	  ulica
-	 
+	priezvisko,
+	meno,
+	ulica,
+	mesto,
+	psc,
+	telefon,
+	email,
+	firma,
+	op,
+	poznamka
 )
 VALUES
 (
-    '{{inpMeno.text}}',
-    '{{inpPriezvisko.text}}',
-    '{{inpFirma.text}}',
-    '{{inpTelefon.text}}',
-    '{{inpEmail.text}}',
-    '{{inpMesto.text}}',
-		'{{inpUlica.text}}'
+	{{inpPriezvisko.text}},
+	{{inpMeno.text}},
+	{{inpUlica.text}},
+	{{inpMesto.text}},
+	{{inpPSC.text}},
+	{{inpTelefon.text}},
+	{{inpEmail.text}},
+	{{inpFirma.text}},
+	{{inpOP.text}},
+	{{inpPoznamka.text}}
 )
-RETURNING *;
+RETURNING zakaznik_id;
