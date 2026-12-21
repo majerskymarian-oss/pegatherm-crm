@@ -1,5 +1,6 @@
 SELECT
     typ_zaujmu_id
 FROM dopyt_polozka
-WHERE dopyt_id = {{tblDopyty.selectedRow?.dopyt_id || 0}}
+WHERE dopyt_id =
+    {{this.params.dopytId}}::INTEGER
 ORDER BY dopyt_polozka_id;

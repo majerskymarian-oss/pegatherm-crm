@@ -2,9 +2,12 @@
   "accentColor": "{{appsmith.theme.colors.primaryColor}}",
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 13,
+  "bottomRow": 5,
   "boxShadow": "none",
-  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( \nappsmith.store.novyDopyt\n? \"\"\n: tblDopyty.selectedRow?.zakaznik_id\n))(selZakaznik.options, selZakaznik.serverSideFiltering) }}",
+  "closeOnSelection": true,
+  "dateFormat": "DD-MM-YYYY",
+  "datePickerType": "DATE_PICKER",
+  "defaultDate": "{{\nappsmith.store.novyDopyt\n? moment().format(\"YYYY-MM-DD\")\n: getDopyty.data.find(\n    d => d.dopyt_id == appsmith.store.oznacenyDopytId\n)?.datum_dopytu\n}}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"
@@ -13,53 +16,49 @@
       "key": "borderRadius"
     },
     {
-      "key": "sourceData"
-    },
-    {
-      "key": "defaultOptionValue"
+      "key": "defaultDate"
     }
   ],
   "dynamicHeight": "FIXED",
   "dynamicPropertyPathList": [
     {
-      "key": "sourceData"
+      "key": "defaultDate"
     }
   ],
   "dynamicTriggerPathList": [],
+  "firstDayOfWeek": 0,
   "isDisabled": false,
-  "isFilterable": true,
   "isLoading": false,
   "isRequired": false,
   "isVisible": true,
-  "key": "k9m6z7f9cp",
+  "key": "3dx99qjljd",
+  "label": "Dátun dopytu",
   "labelAlignment": "left",
   "labelPosition": "Top",
-  "labelText": "Zákazník",
   "labelTextSize": "0.875rem",
   "labelWidth": 5,
   "leftColumn": 0,
+  "maxDate": "2121-12-31T18:29:00.000Z",
   "maxDynamicHeight": 9000,
+  "minDate": "1920-12-31T18:30:00.000Z",
   "minDynamicHeight": 4,
   "minWidth": 450,
-  "mobileBottomRow": 7,
-  "mobileLeftColumn": 18,
-  "mobileRightColumn": 38,
-  "mobileTopRow": 0,
+  "mobileBottomRow": 8,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 17,
+  "mobileTopRow": 1,
   "needsErrorInfo": false,
-  "optionLabel": "nazov",
-  "optionValue": "zakaznik_id",
   "parentColumnSpace": 14.234375,
-  "parentId": "832iqi4s89",
+  "parentId": "hokc5xmepc",
   "parentRowSpace": 10,
-  "placeholderText": "Select option",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
   "rightColumn": 64,
-  "serverSideFiltering": false,
-  "sourceData": "{{\ngetZakazniciDopyt.data\n}}",
-  "topRow": 7,
-  "type": "SELECT_WIDGET",
-  "version": 1,
-  "widgetId": "99srg1542u",
-  "widgetName": "selZakaznik"
+  "shortcuts": false,
+  "timePrecision": "None",
+  "topRow": 0,
+  "type": "DATE_PICKER_WIDGET2",
+  "version": 2,
+  "widgetId": "9s5q08l25b",
+  "widgetName": "dpDatumDopytu"
 }

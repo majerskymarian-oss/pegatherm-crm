@@ -45,10 +45,11 @@
     "predmet_zaujmu",
     "posledny_kontakt"
   ],
-  "columnUpdatedAt": 1797716351158,
+  "columnUpdatedAt": 1797886406534,
   "columnWidthMap": {
     "datum_dopytu": 121,
     "dopyt_id": 75,
+    "predmet_zaujmu": 289,
     "zakaznik_id": 142
   },
   "customIsLoading": false,
@@ -110,6 +111,18 @@
     },
     {
       "key": "primaryColumns.posledny_kontakt.buttonLabel"
+    },
+    {
+      "key": "primaryColumns.zakaznik.buttonColor"
+    },
+    {
+      "key": "primaryColumns.zakaznik.borderRadius"
+    },
+    {
+      "key": "primaryColumns.zakaznik.boxShadow"
+    },
+    {
+      "key": "primaryColumns.zakaznik.buttonLabel"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -119,6 +132,9 @@
     },
     {
       "key": "primaryColumns.posledny_kontakt.onClick"
+    },
+    {
+      "key": "primaryColumns.zakaznik.onClick"
     }
   ],
   "dynamicTriggerPathList": [
@@ -127,6 +143,9 @@
     },
     {
       "key": "primaryColumns.posledny_kontakt.onClick"
+    },
+    {
+      "key": "primaryColumns.zakaznik.onClick"
     }
   ],
   "enableClientSideSearch": true,
@@ -143,7 +162,7 @@
   "isVisibleSearch": true,
   "key": "9eeozy74s4",
   "label": "Data",
-  "leftColumn": 17,
+  "leftColumn": 3,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 4,
   "minWidth": 450,
@@ -219,7 +238,7 @@
       "isDiscardVisible": true,
       "isEditable": false,
       "isSaveVisible": true,
-      "isVisible": true,
+      "isVisible": false,
       "label": "p.č.",
       "notation": "standard",
       "originalId": "dopyt_id",
@@ -237,7 +256,7 @@
       "allowHeaderWrapping": false,
       "allowSameOptionsInNewRow": true,
       "buttonColor": "{{tblDopyty.processedTableData.map((currentRow, currentIndex) => ( (appsmith.theme.colors.primaryColor)))}}",
-      "buttonLabel": "{{(() => { const tableData = tblDopyty.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (\ncurrentRow.posledny_kontakt || \"Pridať kontakt\"\n)) : \ncurrentRow.posledny_kontakt || \"Pridať kontakt\"\n })()}}",
+      "buttonLabel": "{{(() => { const tableData = tblDopyty.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (\ncurrentRow.posledny_kontakt || \"Nekontakovaný\"\n)) : \ncurrentRow.posledny_kontakt || \"Nekontakovaný\"\n })()}}",
       "cellBackground": "",
       "columnType": "button",
       "computedValue": "{{(() => { const tableData = tblDopyty.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (currentRow[\"posledny_kontakt\"])) : posledny_kontakt })()}}",
@@ -416,10 +435,15 @@
       "allowCellWrapping": false,
       "allowHeaderWrapping": false,
       "allowSameOptionsInNewRow": true,
+      "borderRadius": "{{tblDopyty.processedTableData.map((currentRow, currentIndex) => ( (appsmith.theme.borderRadius.appBorderRadius)))}}",
+      "boxShadow": "{{tblDopyty.processedTableData.map((currentRow, currentIndex) => ( \"none\"))}}",
+      "buttonColor": "{{tblDopyty.processedTableData.map((currentRow, currentIndex) => ( (appsmith.theme.colors.primaryColor)))}}",
+      "buttonLabel": "{{(() => { const tableData = tblDopyty.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (currentRow.zakaznik)) : currentRow.zakaznik })()}}",
       "cellBackground": "",
-      "columnType": "text",
+      "columnType": "button",
       "computedValue": "{{(() => { const tableData = tblDopyty.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (currentRow[\"zakaznik\"])) : zakaznik })()}}",
       "currencyCode": "USD",
+      "customAlias": "",
       "decimals": 0,
       "enableFilter": true,
       "enableSort": true,
@@ -437,6 +461,7 @@
       "isVisible": true,
       "label": "zakaznik",
       "notation": "standard",
+      "onClick": "{{DopytUtils.otvorDopyt(tblDopyty.triggeredRow.dopyt_id)}}",
       "originalId": "zakaznik",
       "sticky": "",
       "textColor": "",

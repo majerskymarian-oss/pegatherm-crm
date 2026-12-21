@@ -4,7 +4,7 @@
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 34,
   "boxShadow": "none",
-  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( \nappsmith.store.novyDopyt\n? \"\"\n: tblDopyty.selectedRow?.zdroj_id\n))(selZdroj.options, selZdroj.serverSideFiltering) }}",
+  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( \nappsmith.store.novyDopyt\n? \"\"\n: getDopyty.data.find(\n    d => d.dopyt_id == appsmith.store.oznacenyDopytId\n)?.zdroj_id\n))(selZdroj.options, selZdroj.serverSideFiltering) }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"
@@ -13,10 +13,10 @@
       "key": "borderRadius"
     },
     {
-      "key": "sourceData"
+      "key": "defaultOptionValue"
     },
     {
-      "key": "defaultOptionValue"
+      "key": "sourceData"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -49,7 +49,7 @@
   "optionLabel": "nazov",
   "optionValue": "zdroj_id",
   "parentColumnSpace": 14.234375,
-  "parentId": "832iqi4s89",
+  "parentId": "hokc5xmepc",
   "parentRowSpace": 10,
   "placeholderText": "Select option",
   "renderMode": "CANVAS",
@@ -60,6 +60,6 @@
   "topRow": 28,
   "type": "SELECT_WIDGET",
   "version": 1,
-  "widgetId": "vogczy9wqd",
+  "widgetId": "j7fzfc2y4f",
   "widgetName": "selZdroj"
 }

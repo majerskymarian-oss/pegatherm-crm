@@ -3,22 +3,30 @@ export default {
 	// NOVÝ DOPYT
 	// ==========================================
 	async novyDopyt() {
+
 		try {
-			// Zapneme režim nového dopytu
+
 			await storeValue("novyDopyt", true);
 
-			// Vyčistíme formulár
+			await storeValue("oznacenyDopytId", null);
+
 			await resetWidget("selZakaznik");
 			await resetWidget("selZdroj");
 			await resetWidget("selStav");
 			await resetWidget("dpDatumDopytu");
 			await resetWidget("msTypZaujmu");
+
+			await showModal(modDopyt.name);
+
 		} catch (error) {
+
 			showAlert(
 				"Chyba pri vytváraní dopytu: " + error.message,
 				"error"
 			);
+
 		}
+
 	},
 
 	// ==========================================
@@ -66,7 +74,7 @@ export default {
 			// EDITÁCIA DOPYTU
 			// ==================================
 			else {
-				const dopytId = tblDopyty.selectedRow?.dopyt_id;
+				const dopytId = appsmith.store.oznacenyDopytId;
 				if (!dopytId) {
 					showAlert(
 						"Vyber dopyt alebo klikni na Nový dopyt",
@@ -108,7 +116,7 @@ export default {
 
 			// Prepneme do režimu editácie
 			await storeValue("novyDopyt", false);
-
+			await closeModal(modDopyt.name);
 			showAlert(
 				"Dopyt bol úspešne uložený",
 				"success"
@@ -149,36 +157,51 @@ export default {
 	// ==========================================
 	// HISTÓRIA KOMUNIKÁCIE
 	// ==========================================
-	async otvorKomunikaciu(dopytId) {
+	async otvorDopyt(dopytId) {
 
-		try {
+    try {
 
-			if (!dopytId) {
-				showAlert("Nie je vybraný dopyt", "warning");
-				return;
-			}
+        if (!dopytId) {
+            showAlert("Nie je vybraný dopyt", "warning");
+            return;
+        }
 
-			await storeValue("komunikaciaDopytId", dopytId);
+        // Zapamätáme si ID otvoreného dopytu
+        await storeValue("oznacenyDopytId", dopytId);
 
-			await getKomunikacia.run({
-				dopytId: dopytId
-			});
+        // Režim editácie
+        await storeValue("novyDopyt", false);
 
-			await resetWidget("selTypKomunikacie");
-			await resetWidget("txtPoznamkaKomunikacie");
+        // Načítame predmety záujmu
+        await getPolozkyDopytu.run({
+            dopytId: dopytId
+        });
 
-			await showModal(modKomunikacia.name);
+        // NOVÉ: Načítame históriu komunikácie
+        await getKomunikacia.run({
+            dopytId: dopytId
+        });
 
-		} catch (error) {
+        // Obnovíme hodnoty formulára
+        await resetWidget("selZakaznik");
+        await resetWidget("selZdroj");
+        await resetWidget("selStav");
+        await resetWidget("dpDatumDopytu");
+        await resetWidget("msTypZaujmu");
 
-			showAlert(
-				"Chyba pri otváraní komunikácie: " + error.message,
-				"error"
-			);
+        // Otvoríme podrobnosti dopytu
+        await showModal(modDopyt.name);
 
-		}
+    } catch (error) {
 
-	},
+        showAlert(
+            "Chyba pri otvorení dopytu: " + error.message,
+            "error"
+        );
+
+    }
+
+},
 	async ulozitKomunikaciu() {
 
 		try {
@@ -201,7 +224,7 @@ export default {
 				showAlert("Vyber typ komunikácie", "warning");
 				return;
 			}
-			
+
 			// Uloženie komunikácie
 			await insertKomunikacia.run({
 
@@ -239,6 +262,45 @@ export default {
 			);
 
 		}
-	} // koniec ulozit komunikaciu
+	}, // koniec ulozit komunikaciu
+	async otvorDopyt(dopytId) {
 
+		try {
+
+			if (!dopytId) {
+				showAlert("Nie je vybraný dopyt", "warning");
+				return;
+			}
+
+			// Zapamätáme si otvorený dopyt
+			await storeValue("oznacenyDopytId", dopytId);
+
+			// Režim editácie
+			await storeValue("novyDopyt", false);
+
+			// Načítame predmety záujmu
+			await getPolozkyDopytu.run({
+				dopytId: dopytId
+			});
+
+			// Obnovíme hodnoty formulára
+			await resetWidget("selZakaznik");
+			await resetWidget("selZdroj");
+			await resetWidget("selStav");
+			await resetWidget("dpDatumDopytu");
+			await resetWidget("msTypZaujmu");
+
+			// Otvoríme modal
+			await showModal(modDopyt.name);
+
+		} catch (error) {
+
+			showAlert(
+				"Chyba pri otvorení dopytu: " + error.message,
+				"error"
+			);
+
+		}
+
+	}
 };// koniec celého objektu

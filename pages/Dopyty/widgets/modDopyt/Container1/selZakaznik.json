@@ -2,9 +2,9 @@
   "accentColor": "{{appsmith.theme.colors.primaryColor}}",
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 20,
+  "bottomRow": 13,
   "boxShadow": "none",
-  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( \nappsmith.store.novyDopyt\n? getStavyDopytu.data.find(s => s.nazov === \"Nový\")?.stav_id\n: tblDopyty.selectedRow?.stav_id\n))(selStav.options, selStav.serverSideFiltering) }}",
+  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( \nappsmith.store.novyDopyt\n? \"\"\n: getDopyty.data.find(\n    d => d.dopyt_id == appsmith.store.oznacenyDopytId\n)?.zakaznik_id\n))(selZakaznik.options, selZakaznik.serverSideFiltering) }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"
@@ -13,10 +13,10 @@
       "key": "borderRadius"
     },
     {
-      "key": "sourceData"
+      "key": "defaultOptionValue"
     },
     {
-      "key": "defaultOptionValue"
+      "key": "sourceData"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -31,35 +31,35 @@
   "isLoading": false,
   "isRequired": false,
   "isVisible": true,
-  "key": "202nrw45k5",
+  "key": "k9m6z7f9cp",
   "labelAlignment": "left",
   "labelPosition": "Top",
-  "labelText": "Stav dopytu",
+  "labelText": "Zákazník",
   "labelTextSize": "0.875rem",
   "labelWidth": 5,
   "leftColumn": 0,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 4,
   "minWidth": 450,
-  "mobileBottomRow": 6,
-  "mobileLeftColumn": 38,
-  "mobileRightColumn": 58,
+  "mobileBottomRow": 7,
+  "mobileLeftColumn": 18,
+  "mobileRightColumn": 38,
   "mobileTopRow": 0,
   "needsErrorInfo": false,
   "optionLabel": "nazov",
-  "optionValue": "stav_id",
+  "optionValue": "zakaznik_id",
   "parentColumnSpace": 14.234375,
-  "parentId": "832iqi4s89",
+  "parentId": "hokc5xmepc",
   "parentRowSpace": 10,
   "placeholderText": "Select option",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
   "rightColumn": 64,
   "serverSideFiltering": false,
-  "sourceData": "{{getStavyDopytu.data}}",
-  "topRow": 14,
+  "sourceData": "{{getZakazniciDopyt.data}}",
+  "topRow": 7,
   "type": "SELECT_WIDGET",
   "version": 1,
-  "widgetId": "hu7aadjjdv",
-  "widgetName": "selStav"
+  "widgetId": "kdmuu2002z",
+  "widgetName": "selZakaznik"
 }

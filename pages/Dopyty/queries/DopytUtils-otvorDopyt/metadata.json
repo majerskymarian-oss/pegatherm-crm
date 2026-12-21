@@ -1,6 +1,6 @@
 {
-  "gitSyncId": "6b1eb8b4e94d425886746cc8_6fa17963-ea97-416e-a5d3-a2824d2a4bd8",
-  "id": "Dopyty_DopytUtils.otvorKomunikaciu",
+  "gitSyncId": "6b1eb8b4e94d425886746cc8_e4a81ca7-331b-4b73-b0ae-73ca3299aa6b",
+  "id": "Dopyty_DopytUtils.otvorDopyt",
   "pluginId": "js-plugin",
   "pluginType": "JS",
   "unpublishedAction": {
@@ -26,8 +26,8 @@
         "key": "body"
       }
     ],
-    "fullyQualifiedName": "DopytUtils.otvorKomunikaciu",
-    "name": "otvorKomunikaciu",
+    "fullyQualifiedName": "DopytUtils.otvorDopyt",
+    "name": "otvorDopyt",
     "pageId": "Dopyty",
     "runBehaviour": "MANUAL",
     "userSetOnLoad": false

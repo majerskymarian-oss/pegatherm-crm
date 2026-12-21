@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT\n    typ_zaujmu_id\nFROM dopyt_polozka\nWHERE dopyt_id = {{tblDopyty.selectedRow?.dopyt_id || 0}}\nORDER BY dopyt_polozka_id;",
+      "body": "SELECT\n    typ_zaujmu_id\nFROM dopyt_polozka\nWHERE dopyt_id =\n    {{this.params.dopytId}}::INTEGER\nORDER BY dopyt_polozka_id;",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
